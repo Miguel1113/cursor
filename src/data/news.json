@@ -1,0 +1,80 @@
+[
+  {
+    "id": "liga-inauguracion",
+    "slug": "inauguracion-proyectada-2027",
+    "category": "proyecto",
+    "categoryLabel": "Proyecto",
+    "title": "La Liga proyecta su inauguración para marzo de 2027",
+    "summary": "La iniciativa plantea iniciar una nueva estructura deportiva nacional el 3 de marzo de 2027.",
+    "body": [
+      "La Liga Nacional de Futbolistas Colombianos proyecta su inauguración oficial para el 3 de marzo de 2027. La propuesta busca construir una plataforma para identificar, formar, acompañar y proyectar futbolistas colombianos.",
+      "La información compartida para el proyecto contempla un capital de apertura de mil millones de pesos ($1.000.000.000 COP) para su desarrollo y puesta en marcha.",
+      "La fecha y el capital corresponden a proyecciones comunicadas para la iniciativa; no representan por sí solos resultados alcanzados o verificados."
+    ]
+  },
+  {
+    "id": "selecciones-regionales",
+    "slug": "mas-de-20-selecciones-en-proyeccion",
+    "category": "territorios",
+    "categoryLabel": "Territorios",
+    "title": "Más de 20 selecciones, la meta inicial de expansión",
+    "summary": "La propuesta busca que municipios y comunidades cuenten con una representación deportiva organizada.",
+    "body": [
+      "La meta inicial de la Liga contempla fundar y consolidar más de 20 selecciones en diferentes pueblos y municipios de Colombia.",
+      "La visión es crear una red nacional donde cada selección represente el orgullo, la identidad y el talento de su territorio, con procesos organizados de entrenamiento, competencia, evaluación y proyección.",
+      "Se trata de una meta de expansión. Las selecciones, sus sedes y sus integrantes deberán confirmarse oficialmente a medida que avance el proyecto."
+    ]
+  },
+  {
+    "id": "vinculacion-clubes",
+    "slug": "modelo-de-vinculacion-para-clubes",
+    "category": "vinculacion",
+    "categoryLabel": "Vinculación",
+    "title": "La propuesta contempla un modelo de vinculación para clubes",
+    "summary": "El valor informado es de $50.000.000 COP por selección o club; las condiciones deben confirmarse con la organización.",
+    "body": [
+      "La información entregada para el proyecto establece una inscripción de cincuenta millones de pesos colombianos ($50.000.000 COP) por selección o club interesado en vincularse a la estructura nacional.",
+      "La propuesta también menciona acompañamiento para la gestión de recursos, el posicionamiento digital, el fortalecimiento de imagen y la estructuración de cada selección vinculada.",
+      "Antes de tomar una decisión o realizar un pago, los clubes deben solicitar directamente a la organización la confirmación del valor, los requisitos, las condiciones contractuales y los servicios incluidos."
+    ]
+  },
+  {
+    "id": "deporte-economia-regional",
+    "slug": "el-futbol-como-motor-de-economia-regional",
+    "category": "territorios",
+    "categoryLabel": "Territorios",
+    "title": "El fútbol como motor de integración y economía regional",
+    "summary": "Los encuentros deportivos pueden conectar municipios y generar actividad para comercios y servicios locales.",
+    "body": [
+      "La propuesta entiende el deporte como una oportunidad para conectar regiones y dinamizar distintas actividades económicas de los municipios anfitriones.",
+      "La llegada de delegaciones podría beneficiar a hoteles, restaurantes, transporte, supermercados, comercios, emprendimientos, servicios logísticos y actividades de turismo y recreación.",
+      "El impacto dependerá de la realización de eventos, la participación de las comunidades y las condiciones de cada territorio. La iniciativa plantea este efecto como una oportunidad, no como un resultado garantizado."
+    ]
+  },
+  {
+    "id": "empleo-deportivo",
+    "slug": "mas-de-300-empleos-proyectados",
+    "category": "oportunidades",
+    "categoryLabel": "Oportunidades",
+    "title": "La iniciativa proyecta más de 300 empleos directos e indirectos",
+    "summary": "La proyección incluye roles deportivos, administrativos, logísticos, creativos y comerciales.",
+    "body": [
+      "La Liga proyecta la generación de más de 300 empleos directos e indirectos asociados con el funcionamiento de las selecciones, la organización de eventos y las actividades administrativas y comerciales.",
+      "Entre las oportunidades contempladas están los cargos de dirección técnica y preparación física, coordinación administrativa, logística, comunicación, diseño, producción audiovisual, mercadeo, transporte, alojamiento y operación deportiva.",
+      "La cifra es una proyección compartida para el proyecto y no equivale a vacantes abiertas ni a empleos ya creados o garantizados."
+    ]
+  },
+  {
+    "id": "talento-y-oportunidades",
+    "slug": "un-puente-entre-el-talento-y-las-oportunidades",
+    "category": "formacion",
+    "categoryLabel": "Formación",
+    "title": "Un puente entre el talento de los municipios y nuevas oportunidades",
+    "summary": "La misión es fortalecer los procesos de formación, competencia, evaluación y proyección de futbolistas.",
+    "body": [
+      "En pueblos y municipios hay jóvenes con talento, disciplina y pasión que no siempre han tenido acceso a procesos de formación profesional, entrenadores especializados o escenarios donde demostrar sus capacidades.",
+      "La Liga quiere construir mejores condiciones para que los jugadores puedan ser observados, acompañados y evaluados dentro de una estructura deportiva organizada.",
+      "La iniciativa no promete convertir a todos en futbolistas profesionales. Su compromiso declarado es trabajar para que los jóvenes tengan la oportunidad de intentarlo."
+    ]
+  }
+]

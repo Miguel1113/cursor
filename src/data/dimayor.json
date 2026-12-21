@@ -1,0 +1,19 @@
+{
+  "intro": "La DIMAYOR es la entidad que organiza las competiciones profesionales de fútbol masculino y femenino en Colombia. Esta sección se completará con información oficial verificada.",
+  "pendingVerification": true,
+  "functions": [
+    "Organizar las competiciones profesionales del fútbol colombiano.",
+    "Establecer y administrar los reglamentos de los torneos.",
+    "Coordinar con los clubes afiliados la programación de partidos."
+  ],
+  "timeline": [
+    { "year": "Por verificar", "event": "Fundación y primeros años. Completar con fuentes oficiales de DIMAYOR." },
+    { "year": "Por verificar", "event": "Evolución de los torneos profesionales. Completar con fuentes oficiales." },
+    { "year": "Por verificar", "event": "Creación de la Liga Femenina. Completar con fuentes oficiales." }
+  ],
+  "structure": [
+    { "role": "Asamblea de clubes", "description": "Pendiente de verificar con los estatutos oficiales." },
+    { "role": "Junta directiva", "description": "Pendiente de verificar con los estatutos oficiales." },
+    { "role": "Presidencia y dirección ejecutiva", "description": "Pendiente de verificar con los estatutos oficiales." }
+  ]
+}

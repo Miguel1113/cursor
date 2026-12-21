@@ -1,0 +1,57 @@
+[
+  {
+    "id": "liga-betplay",
+    "slug": "liga-betplay",
+    "name": "Liga BetPlay Dimayor",
+    "shortName": "Liga BetPlay",
+    "description": "Principal torneo de la División Mayor del Fútbol Colombiano.",
+    "format": "Pendiente de verificar con el reglamento oficial de DIMAYOR.",
+    "history": "Contenido histórico pendiente. Completar con fuentes oficiales de DIMAYOR.",
+    "season": "2026",
+    "demo": true
+  },
+  {
+    "id": "torneo-betplay",
+    "slug": "torneo-betplay",
+    "name": "Torneo BetPlay Dimayor",
+    "shortName": "Torneo BetPlay",
+    "description": "Torneo de la División Mayor del Fútbol Colombiano.",
+    "format": "Pendiente de verificar con el reglamento oficial de DIMAYOR.",
+    "history": "Contenido histórico pendiente. Completar con fuentes oficiales de DIMAYOR.",
+    "season": "2026",
+    "demo": true
+  },
+  {
+    "id": "copa-betplay",
+    "slug": "copa-betplay",
+    "name": "Copa BetPlay Dimayor",
+    "shortName": "Copa BetPlay",
+    "description": "Copa organizada por DIMAYOR.",
+    "format": "Pendiente de verificar con el reglamento oficial de DIMAYOR.",
+    "history": "Contenido histórico pendiente. Completar con fuentes oficiales de DIMAYOR.",
+    "season": "2026",
+    "demo": true
+  },
+  {
+    "id": "superliga",
+    "slug": "superliga",
+    "name": "Superliga BetPlay Dimayor",
+    "shortName": "Superliga",
+    "description": "Superliga organizada por DIMAYOR.",
+    "format": "Pendiente de verificar con el reglamento oficial de DIMAYOR.",
+    "history": "Contenido histórico pendiente. Completar con fuentes oficiales de DIMAYOR.",
+    "season": "2026",
+    "demo": true
+  },
+  {
+    "id": "liga-femenina",
+    "slug": "liga-femenina",
+    "name": "Liga Femenina BetPlay Dimayor",
+    "shortName": "Liga Femenina",
+    "description": "Liga femenina organizada por DIMAYOR.",
+    "format": "Pendiente de verificar con el reglamento oficial de DIMAYOR.",
+    "history": "Contenido histórico pendiente. Completar con fuentes oficiales de DIMAYOR.",
+    "season": "2026",
+    "demo": true
+  }
+]
