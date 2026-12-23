@@ -72,11 +72,6 @@ export default function HomePage() {
             {source === 'live' ? 'Actualizado automáticamente' : 'Calendario de demostración'}
           </p>
         </div>
-        {matchesError && (
-          <p role="status" className="mb-3 rounded-lg border border-amber-300/20 bg-amber-300/[.06] px-4 py-2 text-sm text-text-muted">
-            No se pudo actualizar la API; se muestran partidos de ejemplo.
-          </p>
-        )}
         {tickerMatches.length > 0 ? (
           <div className="match-ticker scroll-fade flex gap-2 overflow-x-auto pb-2">
             {tickerMatches.map((match) => <MatchCard key={match.id} match={match} compact />)}
@@ -220,11 +215,6 @@ export default function HomePage() {
             </div>
             <span className="text-xs text-text-muted">Vista de demostración</span>
           </div>
-          {matchesError && (
-            <p role="status" className="mb-3 rounded-lg border border-amber-300/20 bg-amber-300/[.06] px-4 py-2 text-sm text-text-muted">
-              No se pudo actualizar el marcador en vivo. Mostrando los datos de demostración.
-            </p>
-          )}
           <div className="scroll-fade flex gap-3 overflow-x-auto pb-3">
             {matches.slice(0, 6).map((match) => (
               <MatchCard key={match.id} match={match} />
