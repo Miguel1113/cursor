@@ -84,10 +84,14 @@ export function useLiveMatches() {
 
     async function refresh() {
       try {
-        const liveMatchesUrl = import.meta.env.DEV
-          ? '/api/live-matches'
-          : `${import.meta.env.BASE_URL}api/live-matches.json`
-        const response = await fetch(liveMatchesUrl, { headers: { Accept: 'application/json' } })
+        if (!import.meta.env.DEV) {
+          setMatches(getMatches())
+          setSource('demo')
+          setError(null)
+          return
+        }
+
+        const response = await fetch('/api/live-matches', { headers: { Accept: 'application/json' } })
         if (!response.ok) throw new Error(`Error ${response.status} al consultar partidos`)
         const payload = await response.json()
         const liveMatches = normalizeApiMatches(payload)
