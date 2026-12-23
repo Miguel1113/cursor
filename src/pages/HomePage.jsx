@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowDown, ArrowRight, BriefcaseBusiness, CalendarDays, MapPinned, Wallet } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAsyncData } from '../hooks/useAsyncData'
@@ -12,6 +13,10 @@ const highlights = [
   { icon: Wallet, value: '$1.000 millones', label: 'Capital de apertura proyectado' },
   { icon: MapPinned, value: 'Más de 20', label: 'Selecciones en proyección' },
   { icon: BriefcaseBusiness, value: 'Más de 300', label: 'Empleos directos e indirectos proyectados' },
+]
+
+const playerSlides = [
+  { src: '/jugadores/foto-principal.jpeg', alt: 'Futbolista destacado de la Liga Nacional' },
 ]
 
 const pillars = [
@@ -41,6 +46,8 @@ const pillars = [
 export default function HomePage() {
   const { status, data } = useAsyncData(() => getNews())
   const { matches, source, error: matchesError } = useLiveMatches()
+  const [activePlayer, setActivePlayer] = useState(0)
+
 
   if (status === 'loading') return <LoadingState label="Cargando portada" />
   if (status === 'error') return <EmptyState title="No pudimos cargar la información" />
@@ -52,14 +59,13 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col gap-14 sm:gap-20">
-      <section aria-labelledby="ticker-title" className="min-w-0">
+      <section className="min-w-0">
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.16em] text-text-muted">
               <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${source === 'live' ? 'bg-mint' : 'bg-rose-500'}`} />
               Fútbol colombiano · {source === 'live' ? 'datos de ESPN' : 'calendario'}
             </p>
-            <h2 id="ticker-title" className="heading mt-1 text-3xl sm:text-4xl">La Liga BetPlay hoy</h2>
           </div>
           <p className="text-[10px] font-semibold uppercase tracking-[.12em] text-text-muted">
             {source === 'live' ? 'Actualizado automáticamente' : 'Calendario de demostración'}
@@ -99,8 +105,8 @@ export default function HomePage() {
               Una plataforma nacional para identificar, formar y proyectar futbolistas colombianos, conectando el talento de nuestros territorios con nuevas oportunidades.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link to="/proyecto" className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-ink transition-colors hover:bg-accent-strong">
-                Conoce el proyecto <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Link to="/registro-club" className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-ink transition-colors hover:bg-accent-strong">
+                ¿Interesado en registrar tu club? <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link to="/noticias" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-medium transition-colors hover:border-accent/60 hover:bg-white/10">
                 Ver noticias
@@ -110,15 +116,37 @@ export default function HomePage() {
               Explorar la iniciativa <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
-          <div className="mx-auto w-full max-w-sm rounded-3xl border border-accent/20 bg-black/30 p-5 sm:p-7">
-            <img
-              src="/liga-nacional-futbolistas.jpeg"
-              alt="Escudo de la Liga Nacional de Futbolistas Colombianos"
-              className="mx-auto aspect-square w-full rounded-2xl object-cover"
-            />
-            <p className="mt-5 text-center text-xs font-semibold uppercase tracking-[.2em] text-accent">
-              Liga Nacional de Futbolistas Colombianos
-            </p>
+          <div className="mx-auto w-full max-w-sm">
+            <Link
+              to="/futbolistas"
+              aria-label="Ver perfil y videos del futbolista"
+              className="group relative block overflow-hidden rounded-3xl border border-accent/20 bg-black/30 shadow-[0_24px_60px_rgba(0,0,0,.38)]"
+            >
+              {playerSlides.map((slide, index) => (
+                <img
+                  key={slide.src}
+                  src={slide.src}
+                  alt={slide.alt}
+                  className={`h-auto max-h-[520px] w-full object-contain transition-all duration-700 ${index === activePlayer ? 'opacity-100' : 'absolute inset-0 opacity-0'}`}
+                />
+              ))}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/75 to-transparent px-5 pb-5 pt-20">
+                <p className="text-xs font-semibold uppercase tracking-[.18em] text-accent">Talento colombiano</p>
+                <p className="heading mt-1 text-2xl text-white">Conoce a los futbolistas</p>
+              </div>
+            </Link>
+            <div className="mt-3 flex justify-center gap-1.5" aria-label="Seleccionar imagen de futbolista">
+              {playerSlides.map((slide, index) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setActivePlayer(index)}
+                  aria-label={`Mostrar futbolista ${index + 1}`}
+                  aria-current={index === activePlayer}
+                  className={`h-1.5 rounded-full transition-all ${index === activePlayer ? 'w-7 bg-accent' : 'w-1.5 bg-white/25 hover:bg-white/50'}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
         <div className="border-t border-white/10 bg-white/[.03] px-6 py-4 text-center text-sm text-text-muted sm:px-10">

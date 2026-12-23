@@ -1,9 +1,10 @@
-const PHONE = '573142736731'
+import { WHATSAPP_PHONE } from '../../lib/contact'
+
 const MESSAGE =
   'Hola, quiero solicitar información acerca de la Liga Nacional de Futbolistas Colombianos.'
 
 export default function WhatsAppButton() {
-  const href = `https://wa.me/${PHONE}?text=${encodeURIComponent(MESSAGE)}`
+  const href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(MESSAGE)}`
 
   return (
     <a

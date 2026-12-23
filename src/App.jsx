@@ -4,6 +4,7 @@ import Layout from './components/layout/Layout'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import HomePage from './pages/HomePage'
 import ProjectPage from './pages/ProjectPage'
+import ClubRegistrationPage from './pages/ClubRegistrationPage'
 import PlayersPage from './pages/PlayersPage'
 import NewsPage from './pages/NewsPage'
 import NewsArticlePage from './pages/NewsArticlePage'
@@ -17,6 +18,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path="proyecto" element={<ProjectPage />} />
+            <Route path="registro-club" element={<ClubRegistrationPage />} />
             <Route path="futbolistas" element={<PlayersPage />} />
             <Route path="noticias" element={<NewsPage />} />
             <Route path="noticias/:slug" element={<NewsArticlePage />} />

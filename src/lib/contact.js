@@ -1,0 +1,1 @@
+export const WHATSAPP_PHONE = '573142736731'
