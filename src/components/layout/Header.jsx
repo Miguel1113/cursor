@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
+import { publicUrl } from '../../lib/publicUrl'
 
 const NAV_ITEMS = [
   { to: '/', label: 'Inicio', end: true },
@@ -21,7 +22,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Inicio de la Liga Nacional de Futbolistas Colombianos">
           <img
-            src="/liga-nacional-futbolistas.jpeg"
+            src={publicUrl('/liga-nacional-futbolistas.jpeg')}
             alt=""
             className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-accent/50"
           />

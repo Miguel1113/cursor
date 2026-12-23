@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { BadgeCheck, ChevronLeft, ChevronRight, Dices, MapPin, Play, Shield, Sparkles } from 'lucide-react'
 import BackToHome from '../components/ui/BackToHome'
+import { publicUrl } from '../lib/publicUrl'
 
 const player = {
   name: 'Bayron Alejandro López Virguez',
@@ -10,25 +11,25 @@ const player = {
   photos: [
     {
       title: 'Foto principal',
-      src: '/jugadores/foto-principal.jpeg',
+      src: publicUrl('/jugadores/foto-principal.jpeg'),
     },
     {
       title: 'Con el trofeo',
-      src: '/jugadores/bayron-alejandro-lopez-virguez-foto-2.png',
+      src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-foto-2.png'),
     },
     {
       title: 'En acción',
-      src: '/jugadores/bayron-alejandro-lopez-virguez-foto-3.png',
+      src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-foto-3.png'),
     },
   ],
   videos: [
     {
       title: 'Video 1',
-      src: '/jugadores/bayron-alejandro-lopez-virguez-video-1.mp4',
+      src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-video-1.mp4'),
     },
     {
       title: 'Video 2',
-      src: '/jugadores/bayron-alejandro-lopez-virguez-video-2.mp4',
+      src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-video-2.mp4'),
     },
   ],
   skills: [

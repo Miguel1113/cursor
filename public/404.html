@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirigiendo</title>
+  </head>
+  <body>
+    <script>
+      const repoBase = '/cursor/'
+      const path = window.location.pathname.startsWith(repoBase)
+        ? window.location.pathname.slice(repoBase.length)
+        : window.location.pathname.replace(/^\/+/, '')
+      const query = window.location.search.replace(/&/g, '~and~')
+      window.location.replace(repoBase + '?/' + path + query + window.location.hash)
+    </script>
+  </body>
+</html>

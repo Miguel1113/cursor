@@ -90,6 +90,7 @@ function espnApiPlugin() {
 }
 
 export default defineConfig({
+  base: '/cursor/',
   plugins: [react(), tailwindcss(), espnApiPlugin()],
   server: {
     port: 5173,

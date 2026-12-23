@@ -7,6 +7,7 @@ import NewsCard from '../components/ui/NewsCard'
 import MatchCard from '../components/ui/MatchCard'
 import { LoadingState, EmptyState } from '../components/ui/StatusViews'
 import { useLiveMatches } from '../hooks/useLiveMatches'
+import { publicUrl } from '../lib/publicUrl'
 
 const highlights = [
   { icon: CalendarDays, value: '3 de marzo de 2027', label: 'Inauguración proyectada' },
@@ -16,27 +17,27 @@ const highlights = [
 ]
 
 const playerSlides = [
-  { src: '/jugadores/foto-principal.jpeg', alt: 'Futbolista destacado de la Liga Nacional' },
+  { src: publicUrl('/jugadores/foto-principal.jpeg'), alt: 'Futbolista destacado de la Liga Nacional' },
 ]
 
 const pillars = [
   {
     number: '01',
-    image: '/images/liga-nacional/formacion.jpg',
+    image: publicUrl('/images/liga-nacional/formacion.jpg'),
     alt: 'Jugadores disputan un torneo juvenil en una cancha colombiana',
     title: 'Formación',
     description: 'Entrenadores especializados, preparación física y acompañamiento deportivo organizado.',
   },
   {
     number: '02',
-    image: '/images/liga-nacional/competencia.jpg',
+    image: publicUrl('/images/liga-nacional/competencia.jpg'),
     alt: 'Un partido de fútbol reúne a jugadores y espectadores',
     title: 'Competencia',
     description: 'Encuentros regionales y nacionales dentro de una estructura organizada de selecciones.',
   },
   {
     number: '03',
-    image: '/images/liga-nacional/visibilidad.jpg',
+    image: publicUrl('/images/liga-nacional/visibilidad.jpg'),
     alt: 'Equipo de análisis deportivo conecta clubes y futbolistas',
     title: 'Visibilidad',
     description: 'Procesos de evaluación y canales de posicionamiento para que los jugadores sean vistos.',
