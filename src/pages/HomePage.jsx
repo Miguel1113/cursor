@@ -104,8 +104,8 @@ export default function HomePage() {
               <Link to="/registro-club" className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-ink transition-colors hover:bg-accent-strong">
                 ¿Interesado en registrar tu club? <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link to="/noticias" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-medium transition-colors hover:border-accent/60 hover:bg-white/10">
-                Ver noticias
+              <Link to="/futbolistas" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-medium transition-colors hover:border-accent/60 hover:bg-white/10">
+                Conoce nuestros jugadores
               </Link>
             </div>
             <a href="#proyecciones" className="mt-7 inline-flex items-center gap-2 text-sm text-text-muted hover:text-accent">
