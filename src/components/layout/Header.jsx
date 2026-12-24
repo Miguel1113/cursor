@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/proyecto', label: 'El proyecto' },
   { to: '/futbolistas', label: 'Futbolistas' },
+  { to: '/registro-club', label: 'Registrar club' },
   { to: '/noticias', label: 'Noticias' },
 ]
 

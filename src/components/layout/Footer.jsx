@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 const LINKS = [
   { to: '/proyecto', label: 'El proyecto' },
   { to: '/futbolistas', label: 'Futbolistas' },
+  { to: '/registro-club', label: 'Registrar tu club' },
   { to: '/noticias', label: 'Noticias' },
 ]
 
@@ -13,7 +14,7 @@ export default function Footer() {
         <div>
           <p className="heading text-lg">Liga Nacional de Futbolistas Colombianos</p>
           <p className="mt-2 text-sm text-text-muted">
-            El talento tiene un lugar. Los sueños tienen una oportunidad.
+            Conectamos el talento colombiano con clubes que buscan construir el futuro.
           </p>
         </div>
         <nav aria-label="Enlaces del pie de página" className="flex flex-col gap-2 text-sm">

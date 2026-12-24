@@ -95,17 +95,17 @@ export default function HomePage() {
               Una nueva oportunidad para Colombia
             </span>
             <h1 id="hero-title" className="heading mt-5 text-5xl leading-[.94] sm:text-6xl lg:text-7xl">
-              El talento <span className="text-accent">tiene un lugar.</span>
+              Elige a tu <span className="text-accent">próximo jugador.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-text-muted">
-              Una plataforma nacional para identificar, formar y proyectar futbolistas colombianos, conectando el talento de nuestros territorios con nuevas oportunidades.
+              Bienvenido al lobby donde puedes descubrir futbolistas colombianos con talento y fichar al que necesita tu club profesional.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/registro-club" className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-ink transition-colors hover:bg-accent-strong">
-                ¿Interesado en registrar tu club? <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Registrar tu club <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link to="/futbolistas" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 font-medium transition-colors hover:border-accent/60 hover:bg-white/10">
-                Conoce nuestros jugadores
+                Ver jugadores disponibles
               </Link>
             </div>
             <a href="#proyecciones" className="mt-7 inline-flex items-center gap-2 text-sm text-text-muted hover:text-accent">

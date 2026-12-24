@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
-import { BadgeCheck, ChevronLeft, ChevronRight, Dices, MapPin, Play, Shield, Sparkles } from 'lucide-react'
+import { BadgeCheck, ChevronLeft, ChevronRight, Dices, MapPin, MessageCircle, Play, Shield, Sparkles } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import BackToHome from '../components/ui/BackToHome'
 import { publicUrl } from '../lib/publicUrl'
+import { WHATSAPP_PHONE } from '../lib/contact'
 
 const player = {
   name: 'Bayron Alejandro López Virguez',
@@ -52,6 +54,12 @@ export default function PlayersPage() {
   const [direction, setDirection] = useState(1)
   const [spinning, setSpinning] = useState(false)
   const currentMedia = media[activeMedia]
+  const playerInterestUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+    `Hola, me interesa fichar al jugador ${player.name}. Quisiera recibir más información.`,
+  )}`
+  const moreInformationUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+    'Hola, quiero recibir más información sobre el lobby de jugadores y el proceso de fichaje.',
+  )}`
 
   const move = (step) => {
     setDirection(step)
@@ -101,7 +109,10 @@ export default function PlayersPage() {
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-accent">
             <Sparkles className="h-4 w-4" /> Talento destacado
           </p>
-          <h1 className="heading mt-2 text-4xl sm:text-5xl">Ruleta de fotos y videos</h1>
+          <h1 className="heading mt-2 text-4xl sm:text-5xl">Lobby de jugadores</h1>
+          <p className="mt-3 max-w-2xl text-base leading-7 text-text-muted">
+            Bienvenido. Aquí encontrarás futbolistas disponibles para fichar por tu club profesional. Si te interesa un jugador, continúa con el proceso de selección o contáctanos para conocer todos los detalles.
+          </p>
         </div>
         <button
           type="button"
@@ -113,6 +124,43 @@ export default function PlayersPage() {
           {spinning ? 'Girando...' : 'Girar ruleta'}
         </button>
       </header>
+
+      <section aria-label="Acciones para clubes" className="grid gap-3 sm:grid-cols-3">
+        <a
+          href={playerInterestUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-24 items-center gap-3 rounded-2xl border border-accent/30 bg-accent/10 p-5 text-sm font-semibold text-white transition hover:border-accent hover:bg-accent/15"
+        >
+          <MessageCircle className="h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
+          <span>
+            <strong className="heading block text-lg">Fichar este jugador</strong>
+            <span className="mt-1 block font-normal text-text-muted">Iniciar conversación por WhatsApp</span>
+          </span>
+        </a>
+        <a
+          href={moreInformationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-24 items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm font-semibold text-white transition hover:border-accent/50 hover:bg-white/[0.06]"
+        >
+          <MessageCircle className="h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
+          <span>
+            <strong className="heading block text-lg">Solicitar información</strong>
+            <span className="mt-1 block font-normal text-text-muted">Hablar con el equipo por WhatsApp</span>
+          </span>
+        </a>
+        <Link
+          to="/registro-club"
+          className="flex min-h-24 items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm font-semibold text-white transition hover:border-accent/50 hover:bg-white/[0.06]"
+        >
+          <Shield className="h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
+          <span>
+            <strong className="heading block text-lg">Registrar tu club</strong>
+            <span className="mt-1 block font-normal text-text-muted">Completar el formulario oficial</span>
+          </span>
+        </Link>
+      </section>
 
       <section className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#09101d] shadow-[0_30px_80px_rgba(0,0,0,.42)]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(250,204,21,.16),transparent_28%),linear-gradient(135deg,rgba(37,99,235,.12),transparent_48%,rgba(220,38,38,.10))]" />
