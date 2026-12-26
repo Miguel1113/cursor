@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowRight, BriefcaseBusiness, CalendarDays, MapPinned, Wallet } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAsyncData } from '../hooks/useAsyncData'
@@ -17,7 +17,16 @@ const highlights = [
 ]
 
 const playerSlides = [
-  { src: publicUrl('/jugadores/kevin-camberos-foto-principal.jpeg'), alt: 'Kevin Camberos, futbolista destacado de la Liga Nacional' },
+  {
+    src: publicUrl('/jugadores/kevin-camberos-foto-principal.jpeg'),
+    alt: 'Kevin Camberos, futbolista destacado de la Liga Nacional',
+    name: 'Kevin Camberos',
+  },
+  {
+    src: publicUrl('/jugadores/foto-principal.jpeg'),
+    alt: 'Bayron Alejandro López Virguez, futbolista destacado de la Liga Nacional',
+    name: 'Bayron Alejandro López Virguez',
+  },
 ]
 
 const pillars = [
@@ -48,6 +57,14 @@ export default function HomePage() {
   const { status, data } = useAsyncData(() => getNews())
   const { matches, source } = useLiveMatches()
   const [activePlayer, setActivePlayer] = useState(0)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActivePlayer((current) => (current + 1) % playerSlides.length)
+    }, 4000)
+
+    return () => window.clearInterval(timer)
+  }, [])
 
   if (status === 'loading') return <LoadingState label="Cargando portada" />
   if (status === 'error') return <EmptyState title="No pudimos cargar la información" />
@@ -86,7 +103,7 @@ export default function HomePage() {
           <div className="mx-auto w-full max-w-sm">
             <Link
               to="/futbolistas"
-              aria-label="Ver perfil y videos del futbolista"
+              aria-label={`Ver perfil y videos de ${playerSlides[activePlayer].name}`}
               className="group relative block overflow-hidden rounded-3xl border border-accent/20 bg-black/30 shadow-[0_24px_60px_rgba(0,0,0,.38)]"
             >
               {playerSlides.map((slide, index) => (
@@ -99,7 +116,7 @@ export default function HomePage() {
               ))}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/75 to-transparent px-5 pb-5 pt-20">
                 <p className="text-xs font-semibold uppercase tracking-[.18em] text-accent">Talento colombiano</p>
-                <p className="heading mt-1 text-2xl text-white">Conoce a los futbolistas</p>
+                <p className="heading mt-1 text-2xl text-white">{playerSlides[activePlayer].name}</p>
               </div>
             </Link>
             <div className="mt-3 flex justify-center gap-1.5" aria-label="Seleccionar imagen de futbolista">
