@@ -17,7 +17,7 @@ const highlights = [
 ]
 
 const playerSlides = [
-  { src: publicUrl('/jugadores/foto-principal.jpeg'), alt: 'Futbolista destacado de la Liga Nacional' },
+  { src: publicUrl('/jugadores/kevin-camberos-foto-principal.jpeg'), alt: 'Kevin Camberos, futbolista destacado de la Liga Nacional' },
 ]
 
 const pillars = [

@@ -6,54 +6,72 @@ import BackToHome from '../components/ui/BackToHome'
 import { publicUrl } from '../lib/publicUrl'
 import { WHATSAPP_PHONE } from '../lib/contact'
 
-const player = {
-  name: 'Bayron Alejandro López Virguez',
-  role: 'Lateral izquierdo',
-  age: 17,
-  photos: [
-    {
-      title: 'Foto principal',
-      src: publicUrl('/jugadores/foto-principal.jpeg'),
-    },
-    {
-      title: 'Con el trofeo',
-      src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-foto-2.png'),
-    },
-    {
-      title: 'En acción',
-      src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-foto-3.png'),
-    },
-  ],
-  videos: [
-    {
-      title: 'Video 1',
-      src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-video-1.mp4'),
-    },
-    {
-      title: 'Video 2',
-      src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-video-2.mp4'),
-    },
-  ],
-  skills: [
-    'Recorridos por la banda',
-    'Apoyo en salida',
-    'Cobertura defensiva',
-    'Proyección al ataque',
-    'Centros desde la izquierda',
-    'Asociación en corto',
-  ],
-}
-
-const media = [
-  ...player.photos.map((photo, index) => ({ ...photo, type: 'photo', number: index + 1 })),
-  ...player.videos.map((video, index) => ({ ...video, type: 'video', number: index + 1 })),
+const players = [
+  {
+    name: 'Bayron Alejandro López Virguez',
+    role: 'Lateral izquierdo',
+    age: 17,
+    category: 'Jugador juvenil',
+    band: 'Banda izquierda',
+    description: 'Perfil de lateral por banda: ofrece amplitud en la izquierda, puede apoyar la salida del equipo y alternar la proyección ofensiva con la cobertura defensiva.',
+    positionLabel: 'Lateral',
+    bandLabel: 'Izquierda',
+    photos: [
+      { title: 'Foto principal', src: publicUrl('/jugadores/foto-principal.jpeg') },
+      { title: 'Con el trofeo', src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-foto-2.png') },
+      { title: 'En acción', src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-foto-3.png') },
+    ],
+    videos: [
+      { title: 'Video 1', src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-video-1.mp4') },
+      { title: 'Video 2', src: publicUrl('/jugadores/bayron-alejandro-lopez-virguez-video-2.mp4') },
+    ],
+    skills: [
+      'Recorridos por la banda',
+      'Apoyo en salida',
+      'Cobertura defensiva',
+      'Proyección al ataque',
+      'Centros desde la izquierda',
+      'Asociación en corto',
+    ],
+  },
+  {
+    name: 'Kevin Camberos',
+    role: 'Posición por confirmar',
+    age: null,
+    category: 'Jugador destacado',
+    band: 'Perfil por confirmar',
+    description: 'Futbolista disponible en el lobby para que los clubes puedan conocer su perfil deportivo, fotografías y videos.',
+    positionLabel: 'Por confirmar',
+    bandLabel: 'Por confirmar',
+    photos: [
+      { title: 'Foto principal', src: publicUrl('/jugadores/kevin-camberos-foto-principal.jpeg') },
+      { title: 'Foto 2', src: publicUrl('/jugadores/kevin-camberos-foto-2.jpeg') },
+    ],
+    videos: [
+      { title: 'Video 1', src: publicUrl('/jugadores/kevin-camberos-video-1.mp4') },
+      { title: 'Video 2', src: publicUrl('/jugadores/kevin-camberos-video-2.mp4') },
+    ],
+    skills: [
+      'Técnica',
+      'Competencia',
+      'Trabajo táctico',
+      'Disciplina',
+      'Potencial de desarrollo',
+    ],
+  },
 ]
+
+const media = players.flatMap((player) => [
+  ...player.photos.map((photo, index) => ({ ...photo, type: 'photo', number: index + 1, player })),
+  ...player.videos.map((video, index) => ({ ...video, type: 'video', number: index + 1, player })),
+])
 
 export default function PlayersPage() {
   const [activeMedia, setActiveMedia] = useState(0)
   const [direction, setDirection] = useState(1)
   const [spinning, setSpinning] = useState(false)
   const currentMedia = media[activeMedia]
+  const player = currentMedia.player
   const playerInterestUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
     `Hola, me interesa fichar al jugador ${player.name}. Quisiera recibir más información.`,
   )}`
@@ -187,7 +205,7 @@ export default function PlayersPage() {
                   aria-label={`${currentMedia.title} de ${player.name}`}
                   className="h-full w-full object-contain"
                 >
-                  <source src={currentMedia.src} type="video/mp4" />
+                      <source src={currentMedia.src} type="video/mp4" />
                   Tu navegador no puede reproducir este video.
                 </video>
               ) : (
@@ -231,14 +249,14 @@ export default function PlayersPage() {
             className="relative flex flex-col justify-center px-6 py-8 sm:px-10 lg:px-12"
           >
             <span className="mb-5 w-fit rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold uppercase tracking-widest text-text-muted">
-              Jugador juvenil
+              {player.category}
             </span>
 
             <h2 className="heading text-4xl sm:text-5xl">{player.name}</h2>
             <div className="mt-3 flex flex-wrap gap-3 text-sm text-text-muted">
               <span className="flex items-center gap-1.5">
                 <BadgeCheck className="h-4 w-4 text-accent" />
-                {player.age} años
+                {player.age ? `${player.age} años` : 'Edad por confirmar'}
               </span>
               <span className="flex items-center gap-1.5">
                 <Shield className="h-4 w-4 text-accent" />
@@ -246,12 +264,12 @@ export default function PlayersPage() {
               </span>
               <span className="flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-accent" />
-                Banda izquierda
+                {player.band}
               </span>
             </div>
 
             <p className="mt-6 max-w-xl leading-7 text-text-muted">
-              Perfil de lateral por banda: ofrece amplitud en la izquierda, puede apoyar la salida del equipo y alternar la proyección ofensiva con la cobertura defensiva.
+              {player.description}
             </p>
 
             <div className="mt-7 border-t border-white/10 pt-5">
@@ -272,9 +290,9 @@ export default function PlayersPage() {
 
             <div className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
               {[
-                [player.age, 'Edad'],
-                ['Lateral', 'Posición'],
-                ['Izquierda', 'Banda'],
+                [player.age ?? 'Por confirmar', 'Edad'],
+                [player.positionLabel, 'Posición'],
+                [player.bandLabel, 'Banda'],
               ].map(([value, label]) => (
                 <div key={label} className="bg-[#0c1524] px-3 py-5 text-center">
                   <strong className="heading block text-xl text-white sm:text-2xl">{value}</strong>
@@ -307,7 +325,7 @@ export default function PlayersPage() {
           >
             <span className="relative block shrink-0">
               <img
-                src={item.type === 'video' ? player.photos[0].src : item.src}
+                src={item.type === 'video' ? item.player.photos[0].src : item.src}
                 alt=""
                 className="h-16 w-14 rounded-xl object-cover object-top"
               />
