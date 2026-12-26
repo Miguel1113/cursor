@@ -46,43 +46,14 @@ const pillars = [
 
 export default function HomePage() {
   const { status, data } = useAsyncData(() => getNews())
-  const { matches, source, error: matchesError } = useLiveMatches()
+  const { matches, source } = useLiveMatches()
   const [activePlayer, setActivePlayer] = useState(0)
-
 
   if (status === 'loading') return <LoadingState label="Cargando portada" />
   if (status === 'error') return <EmptyState title="No pudimos cargar la información" />
 
-  const tickerMatches = matches
-    .filter((match) => match.competition !== 'copa-betplay')
-    .sort((first, second) => Date.parse(first.date) - Date.parse(second.date))
-    .slice(0, 8)
-
   return (
     <div className="flex flex-col gap-14 sm:gap-20">
-      <section className="min-w-0">
-        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.16em] text-text-muted">
-              <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${source === 'live' ? 'bg-mint' : 'bg-rose-500'}`} />
-              Fútbol colombiano · {source === 'live' ? 'datos de ESPN' : 'calendario'}
-            </p>
-          </div>
-          <p className="text-[10px] font-semibold uppercase tracking-[.12em] text-text-muted">
-            {source === 'live' ? 'Actualizado automáticamente' : 'Calendario de demostración'}
-          </p>
-        </div>
-        {tickerMatches.length > 0 ? (
-          <div className="match-ticker scroll-fade flex gap-2 overflow-x-auto pb-2">
-            {tickerMatches.map((match) => <MatchCard key={match.id} match={match} compact />)}
-          </div>
-        ) : (
-          <p className="rounded-lg border border-white/10 bg-white/[.03] px-4 py-3 text-sm text-text-muted">
-            No hay partidos disponibles por ahora.
-          </p>
-        )}
-      </section>
-
       <section
         aria-labelledby="hero-title"
         className="relative isolate overflow-hidden rounded-3xl border border-white/10 bg-[#090a0d] shadow-2xl shadow-black/40"
