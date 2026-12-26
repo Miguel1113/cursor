@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowRight, BriefcaseBusiness, CalendarDays, MapPinned, Wallet } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
+import { ArrowDown, ArrowRight, BriefcaseBusiness, CalendarDays, ChevronLeft, ChevronRight, MapPinned, Wallet } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAsyncData } from '../hooks/useAsyncData'
 import { getNews } from '../lib/data'
@@ -21,11 +22,13 @@ const playerSlides = [
     src: publicUrl('/jugadores/kevin-camberos-foto-principal.jpeg'),
     alt: 'Kevin Camberos, futbolista destacado de la Liga Nacional',
     name: 'Kevin Camberos',
+    details: 'Extremo derecho · 17 años',
   },
   {
     src: publicUrl('/jugadores/foto-principal.jpeg'),
     alt: 'Bayron Alejandro López Virguez, futbolista destacado de la Liga Nacional',
     name: 'Bayron Alejandro López Virguez',
+    details: 'Lateral izquierdo · 17 años',
   },
 ]
 
@@ -57,11 +60,17 @@ export default function HomePage() {
   const { status, data } = useAsyncData(() => getNews())
   const { matches, source } = useLiveMatches()
   const [activePlayer, setActivePlayer] = useState(0)
+  const [slideDirection, setSlideDirection] = useState(1)
+
+  const showPlayer = (index) => {
+    setSlideDirection(index > activePlayer ? 1 : -1)
+    setActivePlayer(index)
+  }
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       setActivePlayer((current) => (current + 1) % playerSlides.length)
-    }, 4000)
+    }, 4500)
 
     return () => window.clearInterval(timer)
   }, [])
@@ -101,31 +110,64 @@ export default function HomePage() {
             </a>
           </div>
           <div className="mx-auto w-full max-w-sm">
+            <div className="relative">
             <Link
               to="/futbolistas"
               aria-label={`Ver perfil y videos de ${playerSlides[activePlayer].name}`}
-              className="group relative block overflow-hidden rounded-3xl border border-accent/20 bg-black/30 shadow-[0_24px_60px_rgba(0,0,0,.38)]"
+              className="group relative block aspect-[4/5] overflow-hidden rounded-3xl border border-accent/20 bg-black/30 shadow-[0_24px_60px_rgba(0,0,0,.38)]"
             >
-              {playerSlides.map((slide, index) => (
-                <img
-                  key={slide.src}
-                  src={slide.src}
-                  alt={slide.alt}
-                  className={`h-auto max-h-[520px] w-full object-contain transition-all duration-700 ${index === activePlayer ? 'opacity-100' : 'absolute inset-0 opacity-0'}`}
+              <AnimatePresence initial={false} mode="wait">
+                <motion.img
+                  key={playerSlides[activePlayer].src}
+                  initial={{ opacity: 0, x: slideDirection * 32, scale: 1.03 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: slideDirection * -32, scale: 0.98 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  src={playerSlides[activePlayer].src}
+                  alt={playerSlides[activePlayer].alt}
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
-              ))}
+              </AnimatePresence>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/75 to-transparent px-5 pb-5 pt-20">
                 <p className="text-xs font-semibold uppercase tracking-[.18em] text-accent">Talento colombiano</p>
-                <p className="heading mt-1 text-2xl text-white">{playerSlides[activePlayer].name}</p>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={playerSlides[activePlayer].name}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.22 }}
+                  >
+                    <p className="heading mt-1 text-2xl text-white">{playerSlides[activePlayer].name}</p>
+                    <p className="mt-1 text-sm font-medium text-white/75">{playerSlides[activePlayer].details}</p>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </Link>
+              <button
+                type="button"
+                onClick={() => showPlayer((activePlayer - 1 + playerSlides.length) % playerSlides.length)}
+                aria-label="Mostrar jugador anterior"
+                className="absolute left-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur transition hover:border-accent hover:text-accent"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => showPlayer((activePlayer + 1) % playerSlides.length)}
+                aria-label="Mostrar siguiente jugador"
+                className="absolute right-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur transition hover:border-accent hover:text-accent"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
             <div className="mt-3 flex justify-center gap-1.5" aria-label="Seleccionar imagen de futbolista">
               {playerSlides.map((slide, index) => (
                 <button
                   key={slide.src}
                   type="button"
-                  onClick={() => setActivePlayer(index)}
-                  aria-label={`Mostrar futbolista ${index + 1}`}
+                  onClick={() => showPlayer(index)}
+                  aria-label={`Mostrar a ${slide.name}`}
                   aria-current={index === activePlayer}
                   className={`h-1.5 rounded-full transition-all ${index === activePlayer ? 'w-7 bg-accent' : 'w-1.5 bg-white/25 hover:bg-white/50'}`}
                 />
