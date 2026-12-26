@@ -73,6 +73,10 @@
 .scroll-fade {
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  scrollbar-width: none;
+}
+.scroll-fade::-webkit-scrollbar {
+  display: none;
 }
 .match-ticker {
   scrollbar-color: #0e7490 rgba(255, 255, 255, 0.08);
