@@ -6,7 +6,7 @@ import { useAsyncData } from '../hooks/useAsyncData'
 import { getNews } from '../lib/data'
 import NewsCard from '../components/ui/NewsCard'
 import MatchCard from '../components/ui/MatchCard'
-import { LoadingState, EmptyState } from '../components/ui/StatusViews'
+import { LoadingState, EmptyState, ErrorState } from '../components/ui/StatusViews'
 import { useLiveMatches } from '../hooks/useLiveMatches'
 import { publicUrl } from '../lib/publicUrl'
 
@@ -236,20 +236,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {source !== 'live' && (
+      {source !== 'live' && source !== 'loading' && (
         <section aria-labelledby="live-matches-title">
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[.18em] text-accent">Resultados y marcadores</p>
               <h2 id="live-matches-title" className="heading mt-2 text-3xl sm:text-4xl">Partidos de Colombia</h2>
             </div>
-            <span className="text-xs text-text-muted">Vista de demostración</span>
+            {source === 'demo' && <span className="text-xs text-text-muted">Vista de demostración</span>}
           </div>
-          <div className="scroll-fade flex gap-3 overflow-x-auto pb-3">
-            {matches.slice(0, 6).map((match) => (
-              <MatchCard key={match.id} match={match} />
-            ))}
-          </div>
+          {source === 'error'
+            ? <ErrorState message="No pudimos consultar los marcadores en ESPN. Intenta de nuevo más tarde." />
+            : (
+              <div className="scroll-fade flex gap-3 overflow-x-auto pb-3">
+                {matches.slice(0, 6).map((match) => (
+                  <MatchCard key={match.id} match={match} />
+                ))}
+              </div>
+            )}
         </section>
       )}
 

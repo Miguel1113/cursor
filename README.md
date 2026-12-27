@@ -120,9 +120,9 @@ Los datos de equipos, noticias y estadísticas son **locales** (archivos JSON en
 
 ### API de partidos
 
-La portada usa el marcador público de ESPN para Colombian Primera A (`col.1`), a través de un proxy local en Vite. No requiere cuenta ni clave; el feed se consulta cada dos minutos y muestra partidos en vivo, resultados recientes y próximos encuentros cuando ESPN los publica. La sección anterior de resultados se oculta cuando el feed se carga correctamente.
+La portada usa el marcador público de ESPN para Colombian Primera A (`col.1`). No requiere cuenta ni clave; el feed se consulta cada dos minutos y muestra partidos en vivo, resultados recientes y próximos encuentros cuando ESPN los publica. La sección de resultados se oculta cuando el feed se carga correctamente y no hay partidos próximos o recientes.
 
-El endpoint de ESPN no está documentado como una API pública con garantía de disponibilidad; puede cambiar, limitar solicitudes o no tener fixtures próximos durante pausas entre torneos. Si falla, el portal conserva los partidos de demostración y muestra un aviso. El proxy incluido es para desarrollo local: al publicar el sitio, configura un endpoint equivalente en el backend del alojamiento; `npm run preview` por sí solo no proporciona el proxy.
+El endpoint de ESPN no está documentado como una API pública con garantía de disponibilidad; puede cambiar, limitar solicitudes o no tener fixtures próximos durante pausas entre torneos. En producción, el navegador consulta el feed directamente; si falla, el portal muestra un aviso en lugar de resultados de demostración. En desarrollo, Vite usa un proxy local y conserva los datos de demostración como alternativa.
 
 Cada club tiene un campo `pendingVerification`. Mientras sea `true`, la ficha muestra la etiqueta "Pendiente de verificación".
 

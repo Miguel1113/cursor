@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getMatches } from '../lib/data'
 
 const refreshMilliseconds = 120_000
+const espnScoreboardUrl = 'https://site.api.espn.com/apis/site/v2/sports/soccer/col.1/scoreboard?limit=100'
 
 function normalizeStatus(status) {
   if (typeof status === 'string') {
@@ -74,9 +75,53 @@ function normalizeApiMatches(payload) {
   return normalized.filter(Boolean)
 }
 
+function normalizeEspnPayload(payload) {
+  if (!Array.isArray(payload?.events)) return null
+
+  const rows = payload.events.map((event) => {
+    const competition = event.competitions?.[0]
+    const competitors = competition?.competitors ?? []
+    const home = competitors.find((competitor) => competitor.homeAway === 'home')
+    const away = competitors.find((competitor) => competitor.homeAway === 'away')
+    const date = competition?.date ?? event.date
+    if (!event.id || !home?.team?.displayName || !away?.team?.displayName || !date || Number.isNaN(Date.parse(date))) {
+      return null
+    }
+
+    const state = competition.status?.type?.state ?? event.status?.type?.state
+    return {
+      id: `espn-${event.id}`,
+      competitionId: 'liga-betplay',
+      homeName: home.team.displayName,
+      awayName: away.team.displayName,
+      homeLogo: home.team.logo ?? null,
+      awayLogo: away.team.logo ?? null,
+      date,
+      status: state === 'in' ? 'live' : state === 'post' ? 'finished' : 'upcoming',
+      homeScore: home.score,
+      awayScore: away.score,
+      minute: competition.status?.displayClock?.replace(/[’']$/, '') ?? null,
+      penalties: home.shootoutScore != null && away.shootoutScore != null
+        ? { home: home.shootoutScore, away: away.shootoutScore }
+        : null,
+    }
+  })
+
+  if (payload.events.length > 0 && rows.every((match) => match === null)) return null
+
+  const now = Date.now()
+  const earliest = now - 48 * 60 * 60 * 1000
+  const latest = now + 30 * 24 * 60 * 60 * 1000
+  const matches = normalizeApiMatches({ matches: rows.filter(Boolean) })
+  return matches?.filter((match) => {
+    const date = Date.parse(match.date)
+    return match.status === 'live' || (date >= earliest && date <= latest)
+  }) ?? null
+}
+
 export function useLiveMatches() {
-  const [matches, setMatches] = useState(() => getMatches())
-  const [source, setSource] = useState('demo')
+  const [matches, setMatches] = useState(() => import.meta.env.DEV ? getMatches() : [])
+  const [source, setSource] = useState(() => import.meta.env.DEV ? 'demo' : 'loading')
   const [error, setError] = useState(null)
 
   useEffect(() => {
@@ -84,21 +129,16 @@ export function useLiveMatches() {
 
     async function refresh() {
       try {
-        if (!import.meta.env.DEV) {
-          setMatches(getMatches())
-          setSource('demo')
-          setError(null)
-          return
-        }
-
-        const response = await fetch('/api/live-matches', { headers: { Accept: 'application/json' } })
+        const url = import.meta.env.DEV ? '/api/live-matches' : espnScoreboardUrl
+        const response = await fetch(url, { headers: { Accept: 'application/json' } })
         if (!response.ok) throw new Error(`Error ${response.status} al consultar partidos`)
         const payload = await response.json()
-        const liveMatches = normalizeApiMatches(payload)
+        const liveMatches = import.meta.env.DEV ? normalizeApiMatches(payload) : normalizeEspnPayload(payload)
         if (cancelled) return
         if (!liveMatches) {
-          setMatches(getMatches())
-          setSource('demo')
+          if (import.meta.env.DEV) setMatches(getMatches())
+          else setMatches([])
+          setSource(import.meta.env.DEV ? 'demo' : 'error')
           setError(new Error('La respuesta de la API no tiene un formato de partidos reconocido'))
           return
         }
@@ -107,8 +147,9 @@ export function useLiveMatches() {
         setError(null)
       } catch (requestError) {
         if (cancelled) return
-        setMatches(getMatches())
-        setSource('demo')
+        if (import.meta.env.DEV) setMatches(getMatches())
+        else setMatches([])
+        setSource(import.meta.env.DEV ? 'demo' : 'error')
         setError(requestError instanceof Error ? requestError : new Error('No se pudo consultar la API de partidos'))
       }
     }
