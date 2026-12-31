@@ -3,7 +3,7 @@ import { WHATSAPP_PHONE } from '../../lib/contact'
 const MESSAGE =
   'Hola, quiero solicitar información acerca de la Liga Nacional de Futbolistas Colombianos.'
 
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ className = '' }) {
   const href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(MESSAGE)}`
 
   return (
@@ -13,7 +13,7 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Solicitar información por WhatsApp"
       title="Solicitar información por WhatsApp"
-      className="fixed bottom-5 right-5 z-40 grid h-16 w-16 place-items-center rounded-full border-2 border-white/90 bg-[#25D366] shadow-[0_10px_30px_rgba(37,211,102,0.35)] transition-transform duration-200 hover:-translate-y-1 hover:scale-105 focus-visible:outline-offset-4 sm:bottom-6 sm:right-6"
+      className={`fixed bottom-5 right-5 z-40 grid h-16 w-16 place-items-center rounded-full border-2 border-white/90 bg-[#25D366] shadow-[0_10px_30px_rgba(37,211,102,0.35)] transition-transform duration-200 hover:-translate-y-1 hover:scale-105 focus-visible:outline-offset-4 sm:bottom-6 sm:right-6 ${className}`}
     >
       <svg
         aria-hidden="true"

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { Outlet, useLocation, useMatch } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
 import TribuneBackground from '../ui/TribuneBackground'
@@ -7,6 +7,7 @@ import WhatsAppButton from '../ui/WhatsAppButton'
 
 export default function Layout() {
   const { pathname } = useLocation()
+  const isPlayerGallery = useMatch('/futbolistas')
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname])
@@ -25,7 +26,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <WhatsAppButton />
+      <WhatsAppButton className={isPlayerGallery ? 'max-[1360px]:hidden' : ''} />
     </div>
   )
 }
